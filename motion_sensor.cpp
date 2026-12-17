@@ -12,6 +12,7 @@
 #define I2C_SCL 1
 #define VBUS_PIN 40
 #define GND_PIN 38
+#define LED_PIN 15
 
 LCD lcd;
 
@@ -46,6 +47,8 @@ int main()
     gpio_init(MOTION_SENSOR_PIN);
     gpio_set_dir(MOTION_SENSOR_PIN, GPIO_IN);
     gpio_pull_down(MOTION_SENSOR_PIN);
+    gpio_init(LED_PIN);
+    gpio_set_dir(LED_PIN, GPIO_OUT);
 
     bool prev_value = false, curr_value = false;
 
@@ -58,11 +61,13 @@ int main()
         curr_value = gpio_get(MOTION_SENSOR_PIN);
         if ( (prev_value == false && curr_value == true) ) { // rising edge detected
             printf("Motion sensor value changed from %d to %d\n", prev_value, curr_value);
-            show_motion_sensor_status(true);    
+            show_motion_sensor_status(true); 
+            gpio_put(LED_PIN, 1); // Turn on the LED when motion is detected   
         }
         else if ( (prev_value == true && curr_value == false) ) { // falling edge detected
             printf("Motion sensor value changed from %d to %d\n", prev_value, curr_value);
             show_motion_sensor_status(false);    
+            gpio_put(LED_PIN, 0); // Turn off the LED when no motion is detected
         }
         prev_value = curr_value;
         sleep_ms(5);

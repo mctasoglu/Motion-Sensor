@@ -19,5 +19,7 @@ When the sensor detects motion, the display says so. It also shows the sensor's 
 | PIR motion sensor | OUT | GP28 | 34 |
 | PIR motion sensor | VCC | VBUS (5V from USB) | 40 |
 | PIR motion sensor | GND | GND | 38 |
+| LED (with 220–330 Ω resistor) | Anode (long leg) | GP15 | 20 |
+| LED (with 220–330 Ω resistor) | Cathode (short leg) | GND | any GND pin |
 
 The LCD's I2C address is set in `lcd.h` (`_LCD_ADDR`, currently `0x27`). If the screen stays blank, check this address first.
